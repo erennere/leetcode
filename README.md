@@ -34,6 +34,227 @@ g++ "Arrays&Strings/twoSum.cpp" -std=c++17 -O2 -o twoSum
 - `sort_exercises.py`
 - `solved_problems.json`
 
+## Topic Guide and Problem Patterns
+
+### Arrays and Strings
+**Common Patterns:**
+- Two pointers (opposite ends, same direction, fast/slow)
+- Sliding window with hash map or frequency array
+- Prefix/suffix optimization (products, sums)
+- In-place manipulation with index tricks (rotate, reverse)
+
+**Key Strategies:**
+- For k-sum problems: sort first, then fix outer loop and use two pointers on remainder
+- For sliding window: expand/contract with valid condition tracking
+- Non-contiguous operations (product except self): compute left-to-right and right-to-left, recombine
+- String reversal tricks: reversing whole array + parts achieves rotation
+
+**Watch Out For:**
+- Integer overflow (especially with products or cumulative sums)
+- Edge cases: empty input, single element, k > array size
+- Off-by-one errors in sliding window and pointer logic
+- Duplicate handling in multi-pointer algorithms (skip equal values)
+
+**When to Use Each:**
+- Hash map: O(1) lookup needed, substring matching
+- Sorting: Order not critical, two-pointer sweep required
+- Sliding window: Fixed/variable window constraint on contiguous subarray
+
+---
+
+### Dynamic Programming
+**Common Patterns:**
+- 1D DP: sequence/string problems (stairs, rob, decode)
+- 2D DP: string matching, grid paths, two-string operations (LCS, edit distance)
+- Knapsack variants: bounded, unbounded, 0-1, fractional
+- Memoization + recursion (top-down) vs. tabulation (bottom-up)
+
+**Key Strategies:**
+- State definition: what does dp[i] or dp[i][j] represent? Be crystal clear.
+- Transition: how do we compute current state from previous states?
+- Base case: initialize correctly for state 0 or boundary
+- Optimization: can we reduce space by using only 1D array instead of 2D?
+
+**Watch Out For:**
+- Off-by-one in indexing (especially in string problems where dp[i] = first i chars)
+- Not initializing base cases correctly
+- Confusing unbounded knapsack coin order (iterate coins in outer loop for combinations)
+- Integer overflow in sums or product tracking
+
+**When to Use:**
+- Overlapping subproblems + optimal substructure = DP is likely
+- Greedy doesn't work → try DP
+- Exponential recursion without memoization is slow → add memo or convert to tabulation
+
+---
+
+### Graphs
+**Common Patterns:**
+- DFS/BFS for reachability, connectivity, traversal
+- Topological sort for DAG scheduling/ordering
+- Union-Find for connectivity and cycle detection
+- Dijkstra/Bellman-Ford for shortest paths
+- Eulerian path for traversing every edge exactly once
+
+**Key Strategies:**
+- Build adjacency list or matrix based on space/time trade-off
+- DFS: intuitive for path/cycle finding; use recursion or explicit stack
+- BFS: best for shortest path in unweighted graphs; use queue with distance tracking
+- Topological sort: Kahn (indegree counting) or DFS (postorder reversal)
+- Weighted graphs: Dijkstra (greedy, non-negative) or Bellman-Ford (handles negatives, slower)
+- Union-Find: near-linear time with path compression + union by rank
+
+**Watch Out For:**
+- Cycles in directed graphs (topological sort only for DAGs)
+- Self-loops and multi-edges in test cases
+- Visited state management (don't revisit in DFS; mark before recursing to avoid stack overflow)
+- Disconnected components (initialize all nodes, not just starting node)
+- Negative cycles in shortest-path problems
+
+**When to Use Each:**
+- DFS: cycle detection, recursion-friendly, memory stack risk
+- BFS: shortest path (unweighted), layered problems, level order
+- Union-Find: connectivity questions, Kruskal's MST
+- Dijkstra: shortest path (non-negative weights), greedy approach
+- Topological sort: course scheduling, build order, task dependencies
+
+---
+
+### Hashing, Maps, and Sets
+**Common Patterns:**
+- Frequency counting (anagrams, top-k, duplicates)
+- Complement/pair lookup (two-sum, subset matching)
+- Grouping by properties (anagrams by signature)
+- Cycle detection in number sequences
+
+**Key Strategies:**
+- Use `unordered_map` for O(1) average lookup; `map` for sorted iteration or O(log N) worst-case
+- Frequency counter fingerprint: sorted string or character frequency array
+- For top-k: priority queue, bucket sort, or quickselect
+- Detect cycles: set to track seen values or Floyd cycle detection
+
+**Watch Out For:**
+- Hash collision (unlikely with well-distributed keys, but remember it can happen)
+- Frequency map updates and boundary checks
+- Confusing subset sum with subset existence
+
+**When to Use:**
+- O(1) membership test → hash set
+- Count occurrences → frequency map
+- Fast grouping → hash map with key = property
+
+---
+
+### Linked List
+**Common Patterns:**
+- Two pointers: find middle, detect cycle, remove nth from end
+- Reversal: in-place or recursive
+- Merging: sorted list merge, list rearrangement
+- Floyd's tortoise-hare: cycle detection and cycle start node
+
+**Key Strategies:**
+- Use dummy node to simplify edge cases (removing head, merging)
+- Two-pointer gap technique: advance faster pointer k steps, then move both until faster reaches end
+- Reverse in-place: prev/curr/next pointers; careful with null checks
+- For cycle start: meet at intersection, reset one pointer to head, advance both 1 step at a time
+- Modify structure carefully: save next before changing pointers
+
+**Watch Out For:**
+- Null pointer dereference (always check prev/next before access)
+- Losing reference to head when modifying
+- Cycle traps: can infinite loop if not careful with visited marking
+- Off-by-one when counting nodes or finding kth node
+
+**When to Use:**
+- Dynamic data structure with frequent insertions/deletions
+- Problems requiring O(1) space solution (pointer tricks)
+- Avoid if random access needed (use array instead)
+
+---
+
+### Recursion and Backtracking
+**Common Patterns:**
+- Permutations, combinations, subsets (power set)
+- String partitioning (palindromes, IP segments, word breaks)
+- Constraint satisfaction (N-Queens, Sudoku)
+- Board exploration (grid search, maze)
+
+**Key Strategies:**
+- Define the recursive function signature clearly: what are we building or deciding?
+- Base case: when do we stop recursing? (size, index, remaining budget)
+- Recursive case: try all valid choices, recurse, backtrack (undo choice)
+- Pruning: skip branches that violate constraints early
+- Avoid duplicates: sort input and skip equal consecutive values after choosing
+
+**Watch Out For:**
+- Stack overflow on deep recursion (watch recursion depth)
+- Excessive branching → hard to optimize (but pruning aggressive helps)
+- Modifying shared state without proper backtracking (always undo)
+- Forgetting to skip duplicates when input is not all unique
+
+**When to Use:**
+- Explore all possibilities (exponential output)
+- Subproblem independence with constraint checking
+- If iterative approach is too complex, recurse
+
+---
+
+### Stack and Queue
+**Common Patterns:**
+- Monotonic stack/deque: maintain order while removing smaller/larger elements
+- Bracket matching: LIFO nature of stack
+- BFS simulation: queue for level-order traversal
+- Two-stack emulation: simulate one structure with another
+
+**Key Strategies:**
+- Monotonic stack: useful for "next greater/smaller element" and sliding window max/min
+- When popping from monotonic stack: the popped element is bounded by top and current
+- Queue deque combo: interleaving operations require balancing
+- Circular queue: modular arithmetic for efficient space use
+
+**Watch Out For:**
+- Empty stack/queue checks before pop/dequeue
+- Circular queue with full vs. empty (both have same index relationship)
+- Off-by-one in window boundaries
+
+**When to Use:**
+- Stack: matching, reversal, recursion simulation, monotonic patterns
+- Queue: BFS, producer-consumer, FIFO ordering
+- Deque: sliding window with both ends, monotonic with removal
+
+---
+
+### Tree
+**Common Patterns:**
+- Traversal: inorder (sorted), preorder (structure), postorder (cleanup), level-order (BFS)
+- Recursion: left subtree, current node, right subtree (or variants)
+- Height/depth calculation: 1 + max(left, right)
+- Path problems: root-to-node, node-to-node, any two nodes
+- Property validation: BST (range check), balanced (height check)
+
+**Key Strategies:**
+- Recursive template: handle null, recurse left/right, combine results
+- For BST problems: use ordering (left < parent < right) to prune search space
+- Postorder traversal: useful for height, diameter, LCA (compute children before parent)
+- Inorder on BST: produces sorted sequence (useful for validation)
+- Two pointers or parent pointers: simplify path-finding (LCA, common ancestor)
+
+**Watch Out For:**
+- Null pointer checks at start of recursion
+- Off-by-one in depth/height (is root at depth 0 or 1?)
+- Confusing parent-child indices in array-based trees (parent = i//2, left = 2*i, right = 2*i+1)
+- Unbalanced trees causing deep recursion (stack overflow risk)
+- Path reconstruction: need to track parent pointers or build path during recursion
+
+**When to Use Each:**
+- Inorder: sorted order from BST
+- Preorder: structure preservation or building tree from array
+- Postorder: height, subtree properties, cleanup order
+- Level-order: layer-by-layer, BFS perspective
+- DFS recursion: most natural for tree exploration
+
+---
+
 ## Problem Index
 
 ### Arrays and Strings
